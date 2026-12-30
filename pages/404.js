@@ -4,7 +4,7 @@ import Link from 'next/link'
 // custom components
 import Layout from '../components/Layout'
 
-export default function PageWithGoodName() {
+export default function NotFound() {
   return (
     <>
       <Head>

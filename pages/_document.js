@@ -10,15 +10,6 @@ export default function Document() {
             type="text/css"
             href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&display=swap"
         />
-        <link
-            rel="stylesheet"
-            type="text/css"
-            href="https://fonts.googleapis.com/css?family=Material+Icons"
-        />
-        <link
-            href="https://use.fontawesome.com/releases/v5.0.10/css/all.css"
-            rel="stylesheet"
-        />
         </Head>
         <body>
             <Main />

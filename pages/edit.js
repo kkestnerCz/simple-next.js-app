@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 
@@ -6,7 +6,6 @@ import Link from 'next/link'
 import Button from '@mui/material/Button'
 import Box from '@mui/material/Box'
 import TextField from '@mui/material/TextField'
-import FormGroup from '@mui/material/FormGroup'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Switch from '@mui/material/Switch'
 
@@ -14,78 +13,61 @@ import Switch from '@mui/material/Switch'
 import Layout from '../components/Layout'
 
 // context
-import { useSomeCtx } from '../contexts/someContext'
+import { useTextSettings } from '../contexts/textSettingsContext'
 
-// @mui/icons-material
+// icons
 import SaveIcon from '@mui/icons-material/Save'
-import PlagiarismIcon from '@mui/icons-material/Plagiarism'
+import HomeIcon from '@mui/icons-material/Home'
 
 export default function Edit() {
-  const [formState, setFormState] = useState({input: '', switch: false})
+  const { settings, updateSettings } = useTextSettings()
 
-  const data = useSomeCtx()
-
-  useEffect(() => {
-    setFormState(prevState => (
-      { ...prevState,
-        input: data?.string,
-        switch: data?.stringFontWeight
-      }
-    ))
-  }, [data])
+  // draft of the form, shared with other pages only after saving
+  const [text, setText] = useState(settings.text)
+  const [bold, setBold] = useState(settings.bold)
+  const isSaved = text === settings.text && bold === settings.bold
 
   const handleSubmit = (event) => {
-    event.preventDefault() // I dont want to reload whole page while submitting form by enter
-    data.setString(prevState => ({...prevState, input: formState.input, switch: formState.switch}))
+    event.preventDefault()
+    updateSettings({ text, bold })
   }
 
   return (
     <>
       <Head>
         <title>Simple Next.js App - Edit</title>
-        <meta name="description" content="here you can edit some value and pass it by context" />
+        <meta name="description" content="Edit a text and share it with other pages by context" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Layout>
-        <h1>edit page</h1>
+        <h1>Edit page</h1>
         <form onSubmit={handleSubmit}>
           <TextField
-              required
-              fullWidth
-              id="string"
-              label="set something what can be shared by context"
-              onChange={(e) => setFormState(prevState => ({...prevState, input: e.target.value}))}
-              value={formState.input}
+            required
+            fullWidth
+            id="text"
+            label="Text shared by context"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
+
+          <Box sx={{ textAlign: 'left' }}>
+            <FormControlLabel
+              control={<Switch checked={bold} onChange={(e) => setBold(e.target.checked)} />}
+              label="Bold"
             />
+          </Box>
 
-            <FormGroup>
-              <FormControlLabel control={
-                <Switch
-                  checked={formState.switch}
-                  onChange={(e) => setFormState(prevState => ({...prevState, switch: e.target.checked}))}
-                />
-              } label="bold" />
-            </FormGroup>
-
-            <Box sx={{display: 'flex', justifyContent: 'space-evenly'}}>
-              <Button
-                color='primary'
-                variant="outlined"
-                onClick={handleSubmit}
-              >
-                Use context <SaveIcon />
+          <Box sx={{ display: 'flex', justifyContent: 'space-evenly' }}>
+            <Button type="submit" variant="outlined" endIcon={<SaveIcon />}>
+              Save to context
+            </Button>
+            <Link href="/" passHref>
+              <Button variant="outlined" disabled={!isSaved} endIcon={<HomeIcon />}>
+                See it on the home page
               </Button>
-              <Link href="/" passHref>
-                <Button
-                  variant="outlined"
-                  color="primary"
-                  disabled={formState.input !== data.string || formState.switch !== data.stringFontWeight}
-                >
-                  Check it on home page! <PlagiarismIcon/>
-                </Button>
-              </Link>
-            </Box>
-          <input type="submit" hidden />
+            </Link>
+          </Box>
         </form>
       </Layout>
     </>

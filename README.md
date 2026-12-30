@@ -1,13 +1,16 @@
-This is a simple [Next.js](https://nextjs.org/) app using context, Mui, with some reusable layout and components. Showing some basics with routing with next Link, custom 404 page, next rewrites and so.
+# Simple Next.js app
 
-## Getting Started
+A small [Next.js](https://nextjs.org/) app with Material UI. It shows:
 
-First, run the development server:
+- a text and its style shared between pages by React context (`contexts/textSettingsContext.js`)
+- a reusable layout, menu, dialog and snackbar
+- links between pages, a custom 404 page and a rewrite in `next.config.js`
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
